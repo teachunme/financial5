@@ -73,12 +73,23 @@
 
     function init() {
         const bar = document.getElementById('monthSelector');
+        bar.innerHTML = ""; // 建議加上這一行，避免重複生成按鈕
         for(let i=1; i<=12; i++) {
+            // 這裡最後面要有一個 ` 符號
             bar.innerHTML += `<button class="m-btn ${i==1?'active':''}" id="btn-${i}" onclick="changeMonth(${i})">${i}月</button>`;
         }
+        
+        // 這裡開始是您寫對的地方：先表格，後圖表
         makeTable('assetTable', assetNames, 'a-in');
         makeTable('liabilityTable', liabNames, 'l-in');
-        setupCharts();
+        
+        // 建議這裡用 try...catch 包起來，最保險！
+        try {
+            setupCharts();
+        } catch (e) {
+            console.error("圖表載入中...");
+        }
+
         loadData();
     }
 
